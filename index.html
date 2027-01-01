@@ -2534,122 +2534,7 @@ window.monthStats=function(key){
 /* ---------- Impressões A4 ---------- */
 function imageDataForPrint(src){return src||'';}
 window.companyHeader=function(){const c=data.company||{};const logo=imageDataForPrint(c.logo||c.loginLogo||'');return `<div class="ah-print-brand">${logo?`<img src="${esc(logo)}" alt="AH TECH">`:''}<div><h1>${esc(c.fantasy||c.name||'AH TECH')}</h1><div>${esc(c.address||'')} ${c.city?'• '+esc(c.city):''}</div><div>${esc(c.phone||'')} ${c.cnpj?'• CNPJ '+esc(c.cnpj):''}</div></div></div>`;};
-window.printHTML=function(title,body){const w=window.open('','_blank');if(!w)return;const c=data.company||{};w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#202522;margin:0;font-size:11px;line-height:1.45}h1,h2,h3{margin:0}h2{font-size:19px;letter-spacing:.3px}table{width:100%;border-collapse:collapse}th{background:#0f6b38;color:#fff;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #dfe5e1;vertical-align:top}.ah-print-brand{display:flex;align-items:center;gap:13px;padding-bottom:11px;border-bottom:3px solid ${esc(c.primary||'#18c964')};margin-bottom:16px}.ah-print-brand img{width:58px;height:58px;object-fit:contain}.ah-print-brand h1{font-size:22px;color:#152019}.print-title{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:12px}.print-title .os-no{font-size:23px;font-weight:900;color:${esc(c.primary||'#18c964')}}.section{border:1px solid #d7ded9;border-radius:7px;overflow:hidden;margin:10px 0}.section-head{background:${esc(c.primary||'#18c964')};color:#fff;font-weight:900;padding:7px 10px;text-transform:uppercase}.section-body{padding:10px}.grid2{display:grid;grid-template-columns:1fr 1fr}.fieldbox{padding:8px;border-right:1px solid #d7ded9;border-bottom:1px solid #d7ded9}.fieldbox:nth-child(2n){border-right:0}.fieldbox b{display:block;font-size:9px;color:#5e6a64;text-transform:uppercase;margin-bottom:3px}.os-item{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #e2e7e4;padding:9px 0}.os-item:last-child{border-bottom:0}.os-item img{width:56px;height:56px;object-fit:cover;border:1px solid #d4ddd8;border-radius:6px}.os-item .ph{width:56px;height:56px;background:#f0f4f2;border-radius:6px;display:grid;place-items:center;color:#75817b;font-size:20px}.os-item b{font-size:11px}.os-item small{display:block;color:#66726c}.os-total{display:flex;justify-content:flex-end;gap:10px;font-size:16px;font-weight:900;padding-top:10px}.signature{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-top:42px}.sigline{border-top:1px solid #555;text-align:center;padding-top:6px}.footer-note{margin-top:24px;text-align:center;color:#65716b;font-size:9px}.warranty-note{font-size:10px}.warranty-bullets{margin:8px 0;padding-left:19px}.warranty-bullets li{margin:5px 0}.attention{color:#e00000;font-weight:900}.watermark{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-20deg);font-size:65px;font-weight:900;color:rgba(24,201,100,.06);z-index:-1;white-space:nowrap}</style></head><body>${body}<!-- AH TECH 2027 -->
-<style>
-:root{--bg:#eef2f1!important;--panel:#fff!important;--panel2:#f6f8fb!important;--panelCustom:#fff!important;--line:#e2e7ef!important;--text:#101c46!important;--muted:#67718a!important;--brand:#2457ee!important;--brand2:#1b45c4!important;--green:#2457ee!important;--green2:#1b45c4!important;--button:#2457ee!important;--buttonText:#fff!important;--sidebarCustom:#101f52!important;--shadow:0 2px 10px rgba(16,31,82,.06)!important}
-body,.main,.topbar{background:var(--bg)!important;color:var(--text)}
-.sidebar{background:#101f52!important}
-.sidebar *{color:#dfe5ff}
-.nav button.active{background:#2457ee!important;border-radius:14px}
-.card,.panel{background:#fff!important;border-color:var(--line)!important;border-radius:16px}
-.btn{border-radius:999px}
-[data-view="financasPessoais"],#financasPessoais{display:none!important}
-#ahCalcBtn{position:fixed;right:24px;bottom:96px;z-index:50;background:#2457ee;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer}
-#ahCalc{border:0;border-radius:16px;padding:22px;width:min(360px,92vw);color:#101c46;background:#fff}
-#ahCalc label{display:flex;justify-content:space-between;gap:10px;margin:8px 0}
-#ahCalc input{width:110px}
-</style>
-<button id="ahCalcBtn" onclick="ahCalc.showModal()">Calculadora de lucro</button>
-<dialog id="ahCalc">
-<h3>Calculadora de lucro</h3>
-<label>Serviço <select><option>Troca de tela</option><option>Troca de bateria</option><option>Troca de conector</option><option>Outro</option></select></label>
-<label>Peça (R$) <input data-k="peca" type="number" min="0"></label>
-<label>Embalagem (R$) <input data-k="emb" type="number" min="0"></label>
-<label>Gasolina (R$) <input data-k="gas" type="number" min="0"></label>
-<label>Outros (R$) <input data-k="out" type="number" min="0"></label>
-<label>Mão de obra / lucro (R$) <input data-k="lucro" type="number" min="0"></label>
-<label>Taxa do cartão (%) <input data-k="taxa" type="number" min="0" max="50"></label>
-<p id="ahRes"></p>
-<button class="btn" onclick="ahCalc.close()">Fechar</button>
-</dialog>
-<script>
-(()=>{
-const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-ahCalc.addEventListener('input',()=>{
- const v={};ahCalc.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=+i.value||0);
- const custo=v.peca+v.emb+v.gas+v.out, preco=(custo+v.lucro)/(1-Math.min(v.taxa,50)/100);
- ahRes.innerHTML=`Custo: ${brl(custo)}<br><b>Valor sugerido: ${brl(preco)}</b><br>Lucro líquido: ${brl(v.lucro)}`;
-});
-// modelos de serviço no catálogo (uma vez só; ajuste custo e preço lá)
-if(!data.ah27Seed){data.services=data.services||[];
- ['Troca de display','Troca de conector de carga','Troca de bateria'].forEach((name,i)=>{
-  if(!data.services.some(s=>s.name===name))data.services.push({id:Date.now()+i,name,description:'',buy:0,sell:0,img:'',active:true});});
- data.ah27Seed=1;}
-const TERMO=[
-['1. Condições Gerais','Este termo de garantia cobre exclusivamente o serviço realizado pela AH TECH, abrangendo defeitos de fabricação da peça ou problemas oriundos da instalação, desde que respeitadas as condições descritas abaixo.'],
-['2. Prazo da Garantia','A garantia tem validade de 90 dias a partir da data de entrega do aparelho ao cliente, conforme estipulado pelo Código de Defesa do Consumidor.'],
-['3. Cobertura da Garantia','A garantia cobre:<br>Falhas no funcionamento da peça trocada (ex.: pixels mortos, manchas ou falta de resposta ao toque).<br>Descolamento ou mau ajuste do display em decorrência da instalação.'],
-['4. Exclusões da Garantia','Esta garantia não se aplica nos seguintes casos:<br>Danos causados por quedas, impactos, pressão excessiva, exposição a líquidos ou calor extremo.<br>Sinais de abertura do aparelho por terceiros ou tentativa de reparo não autorizado. Uso inadequado ou negligente do aparelho pelo cliente.<br>Danos em outras partes do equipamento.'],
-['5. Procedimento para Acionamento da Garantia','Caso o cliente identifique algum problema no serviço realizado, deverá entrar em contato com a AH TECH dentro do período de garantia, apresentando:<br>Nota fiscal ou comprovante de pagamento do serviço.<br>O equipamento em questão, sem sinais de violação ou reparos por terceiros.'],
-['6. Direito de Avaliação Técnica','A AH TECH se reserva o direito de realizar uma avaliação técnica para verificar se o problema reportado está coberto pela garantia. Caso o problema não esteja coberto, será apresentado um orçamento para eventual reparo.']];
-const orig=window.printOS;
-window.printOS=num=>{
- const o=data.os.find(x=>x.num===num);
- if(!o||o.status!=='Faturada'||o.cancelled)return orig(num);
- printHTML('Garantia OS #'+o.num,`<style>@page{size:A4;margin:14mm}body{font-size:12px!important;padding:0!important}h3{font-size:13px;margin:10px 0 3px}p{margin:0}</style>${companyHeader()}<hr><h2>ORDEM DE SERVIÇO #${o.num} — TERMO DE GARANTIA</h2><p><b>Cliente:</b> ${esc(o.client||'Consumidor final')} • <b>Telefone:</b> ${esc(o.phone||'-')}</p><p><b>Equipamento:</b> ${esc(o.equip||'-')} • <b>IMEI/Serial:</b> ${esc(o.serial||'-')}</p><p><b>Serviço/defeito:</b> ${esc(o.problem||'-')} • <b>Valor:</b> ${brl(+o.value||0)}</p>${TERMO.map(t=>`<h3>${t[0]}</h3><p>${t[1]}</p>`).join('')}<p style="margin-top:28px">Data de entrega: ____/____/______</p><p style="margin-top:36px">______________________ AH TECH &nbsp;&nbsp;&nbsp; ______________________ Cliente</p>`);
-};
-updateAll();
-})();
-</script>
-<!-- AH TECH 2027 central -->
-<style>
-#h{position:fixed;inset:0;z-index:60;background:#eef2f1;color:#101c46;overflow:auto;padding:20px;display:none}
-#h button,#h input,#h select{padding:7px 12px;border-radius:999px;border:1px solid #cdd5e3;margin:3px;background:#fff;color:#101c46}
-#h .on{background:#2457ee;color:#fff}
-#h table{width:100%;border-collapse:collapse;background:#fff}#h td{padding:8px;border-bottom:1px solid #e2e7ef}
-#h .cols{display:flex;gap:10px;overflow:auto}#h .col{min-width:230px;background:#fff;border-radius:14px;padding:10px}
-#hb{position:fixed;right:24px;bottom:150px;z-index:50;background:#101f52;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700}
-</style>
-<button id="hb">Central 2027</button><div id="h"></div>
-<script>
-(()=>{
-const h=document.getElementById('h'),$=i=>document.getElementById(i),R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const day=d=>{if(!d)return'';if(/^\d{4}-\d\d-\d\d$/.test(d))return d;const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('sv')};
-const sd=s=>day(s.date||s.createdAt||(s.id>1e12?s.id:'')),br=d=>d?d.split('-').reverse().join('/'):'-';
-const ok=s=>s.status!=='Cancelada',billed=o=>(o.status==='Faturada'||o.faturado)&&o.status!=='Cancelada'&&!o.cancelled;
-let tab='Avulsos',per='Hoje',month=day(Date.now()).slice(0,7);
-const btn=(t,a,on)=>`<button class="${on?'on':''}" data-a="${a}">${t}</button>`;
-const tb=r=>`<table>${r.map(c=>'<tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')||'<tr><td>Nada por aqui.</td></tr>'}</table>`;
-const inp=(i,p,t='text')=>`<input id="${i}" placeholder="${p}" type="${t}">`,sel=(i,a)=>`<select id="${i}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
-function receipt(id){const s=data.sales.find(x=>x.id==id),c=data.ah27||{};
- printHTML('Recibo',`<style>@page{size:80mm auto;margin:3mm}body{width:72mm;padding:0!important;font:12px monospace!important}</style><center><b>${esc(c.head||'AH TECH - Assistência Técnica')}</b><br>RECIBO - NÃO É DOCUMENTO FISCAL</center><hr>Data: ${br(sd(s))}<br>Cliente: ${esc(s.client||'Consumidor final')}<br>Pagamento: ${esc(s.pay||(s.payments||[]).map(p=>p.method).join(', ')||'-')}<hr>${(s.items||[]).map(i=>`${i.qty||1}x ${esc(i.name)} — ${R(i.sell*(i.qty||1))}`).join('<br>')}<hr><b>TOTAL: ${R(s.total)}</b>${s.status==='Cancelada'?'<br>VENDA CANCELADA':''}<p><center>${esc(c.foot||'Obrigado pela preferência!')}</center></p>`)}
-function totals(){const S=data.sales.filter(s=>ok(s)&&sd(s).startsWith(month)),O=data.os.filter(o=>billed(o)&&day(o.billedAt||o.date).startsWith(month)),B=(data.bills||[]).filter(b=>(b.date||'').startsWith(month)),P=(data.own||[]).filter(p=>p.date.startsWith(month)),sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
- const v=sum(S,s=>s.total),os=sum(O,o=>o.value),cost=sum(S,s=>sum(s.items||[],i=>i.buy*(i.qty||1))),fix=sum(B.filter(b=>b.type==='Fixo'),b=>b.value),va=sum(B,b=>b.value)-fix,own=sum(P,p=>p.value);
- return{B,P,rows:[['Vendas e avulsos',R(v)],['Ordens de serviço faturadas',R(os)],['Faturamento bruto',R(v+os)],['Custo dos itens vendidos',R(cost)],['Despesas fixas',R(fix)],['Despesas variáveis',R(va)],['Resultado da empresa',R(v+os-cost-fix-va)],['Gastos pessoais (retiradas)',R(own)],['Contas do mês a pagar',R(sum(B.filter(b=>b.status!=='Pago'),b=>b.value))]]}}
-const views={
-Avulsos:()=>{const c=data.ah27||{};return`<h3>Venda ou serviço avulso</h3>${sel('ht',['Serviço','Produto'])}${inp('hn','Item vendido')}${inp('hc','Cliente (opcional)')}${inp('hbuy','Custo','number')}${inp('hsell','Valor','number')}${sel('hp',['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Boleto'])}${btn('Registrar e emitir recibo','add')}<h3>Personalizar recibo</h3>${`<input id="hh" placeholder="Cabeçalho (nome, CNPJ, telefone)" value="${esc(c.head||'')}" size="45"><input id="hf" placeholder="Rodapé" value="${esc(c.foot||'')}" size="35">`}${btn('Salvar','cfg')}`},
-Vendas:()=>{const now=Date.now(),from=n=>day(now-(n-1)*864e5),t=day(now);
- const f={'Hoje':s=>sd(s)===t,'7 dias':s=>sd(s)>=from(7),'15 dias':s=>sd(s)>=from(15),'Mês':s=>sd(s).startsWith(t.slice(0,7)),'Todas':()=>1,'Avulsas':s=>s.avulsa,'Canceladas':s=>!ok(s)};
- const a=data.sales.filter(s=>f[per](s)&&(per==='Canceladas'||ok(s))).reverse();
- return Object.keys(f).map(k=>btn(k,'per:'+k,k===per)).join('')+`<p><b>${a.length} vendas — ${R(per==='Canceladas'?0:a.reduce((x,s)=>x+s.total,0))}</b></p>`+tb(a.map(s=>[br(sd(s)),esc(s.client||'Consumidor final'),esc((s.items||[]).map(i=>i.name).join(', ')),R(s.total),btn('Recibo 80mm','rec:'+s.id)+(ok(s)?btn('Editar','ed:'+s.id)+btn('Cancelar','cs:'+s.id):'Cancelada')]))},
-Ordens:()=>{const row=o=>['#'+o.num,esc(o.client||''),esc(o.equip||''),R(o.value),billed(o)?btn('Garantia A4','po:'+o.num)+btn('Editar','eo:'+o.num)+btn('Cancelar','cb:'+o.num):o.status==='Cancelada'?'Cancelada':btn('Editar','eo:'+o.num)+btn('Faturar','bill:'+o.num)+btn('Cancelar','co:'+o.num)];
- return btn('Nova OS','new')+'<h3>Ativas</h3>'+tb(data.os.filter(o=>!billed(o)&&o.status!=='Cancelada').map(row))+'<h3>Faturadas</h3>'+tb(data.os.filter(billed).map(row))+'<h3>Canceladas</h3>'+tb(data.os.filter(o=>o.status==='Cancelada').map(row))},
-Bancada:()=>'<div class="cols">'+['Aguardando diagnóstico','Em análise','Aguardando aprovação','Aguardando peça','Finalizada'].map(c=>{const a=data.os.filter(o=>o.status===c&&!billed(o));return`<div class="col"><b>${c} (${a.length})</b>${a.map(o=>`<p>#${o.num} ${esc(o.client||'')}<br>${esc(o.equip||'')}<br>${btn('Avançar','adv:'+o.num)}${btn('Abrir','eo:'+o.num)}</p>`).join('')}</div>`}).join('')+'</div>',
-Financeiro:()=>{const t=totals();return`<input type="month" id="hm" value="${month}">${btn('Relatório PDF','pdf')}${btn('Baixar CSV','csv')}${tb(t.rows)}<h3>Nova conta da empresa</h3>${inp('bd','Aluguel, água, luz, imposto...')}${sel('bt',['Fixo','Variável'])}${inp('bv','Valor','number')}${inp('bdt','Vencimento','date')}${btn('Adicionar','bill+')}${btn('Copiar fixas do mês anterior','copy')}${tb(t.B.map(b=>[br(b.date),esc(b.desc),b.type,R(b.value),btn(b.status==='Pago'?'Pago':'Marcar pago','pg:'+b.id)+btn('Excluir','xb:'+b.id)]))}<h3>Gasto pessoal</h3>${inp('pd','Ex.: fatura do cartão')}${inp('pv','Valor','number')}${inp('pdt','Data','date')}${btn('Adicionar','own+')}${tb(t.P.map(p=>[br(p.date),esc(p.desc),R(p.value),btn('Excluir','xp:'+p.id)]))}`}};
-function draw(){h.innerHTML=Object.keys(views).map(k=>btn(k,'tab:'+k,k===tab)).join('')+btn('Fechar ✕','close')+views[tab]();const m=$('hm');if(m)m.onchange=()=>{month=m.value;draw()}}
-const close=()=>h.style.display='none';
-$('hb').onclick=()=>{h.style.display='block';draw()};
-h.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const[k,x]=a.split(':'),n=data.os.find(o=>String(o.num)===x)?.num,id=+x,V=i=>$(i).value.trim();
- if(k==='close')return close();if(k==='tab')tab=x;if(k==='per')per=x;
- if(k==='add'){if(!V('hn')||!(+V('hsell')>0))return toast('Informe item e valor.');const s={id:Date.now(),num:'AV'+Date.now().toString().slice(-6),date:day(Date.now()),createdAt:new Date().toISOString(),client:V('hc')||'Consumidor final',pay:V('hp'),avulsa:true,service:V('ht')==='Serviço',status:'Concluída',total:+V('hsell'),items:[{id:null,name:V('hn'),buy:+V('hbuy')||0,sell:+V('hsell'),qty:1}]};data.sales.push(s);save();receipt(s.id)}
- if(k==='cfg'){data.ah27={head:V('hh'),foot:V('hf')};save();toast('Recibo salvo.')}
- if(k==='rec')return receipt(id);
- if(k==='ed'){close();return editSale(id)}if(k==='cs')cancelSale(id);
- if(k==='new'){close();return openOSModal()}if(k==='eo'){close();return openOSModal(n)}
- if(k==='bill'){close();return billOS(n)}if(k==='cb')cancelBilledOS(n);if(k==='co')cancelOS(n);if(k==='adv')advanceOS(n);if(k==='po')return printOS(n);
- data.bills=data.bills||[];data.own=data.own||[];
- if(k==='bill+'){if(!V('bd')||!(+V('bv')>0)||!V('bdt'))return toast('Preencha a conta.');data.bills.push({id:Date.now(),desc:V('bd'),type:V('bt'),cat:'',date:V('bdt'),value:+V('bv'),status:'Em aberto'});month=V('bdt').slice(0,7);save()}
- if(k==='copy'){const d=new Date(month+'-15');d.setMonth(d.getMonth()-1);const prev=d.toISOString().slice(0,7);data.bills.filter(b=>b.type==='Fixo'&&b.date?.startsWith(prev)).forEach((b,i)=>{if(!data.bills.some(c=>c.desc===b.desc&&c.date?.startsWith(month))){const last=new Date(+month.slice(0,4),+month.slice(5),0).getDate();data.bills.push({...b,id:Date.now()+i,status:'Em aberto',date:month+'-'+String(Math.min(+b.date.slice(8),last)).padStart(2,'0')})}});save()}
- if(k==='pg')toggleBill(id);
- if(k==='xb'&&confirm('Excluir esta conta?')){data.bills=data.bills.filter(b=>b.id!==id);save()}
- if(k==='own+'){if(!V('pd')||!(+V('pv')>0)||!V('pdt'))return toast('Preencha o gasto.');data.own.push({id:Date.now(),desc:V('pd'),value:+V('pv'),date:V('pdt')});month=V('pdt').slice(0,7);save()}
- if(k==='xp'&&confirm('Excluir este gasto?')){data.own=data.own.filter(p=>p.id!==id);save()}
- if(k==='pdf')return printHTML('Relatório '+month,`${companyHeader()}<h2>Relatório mensal ${br(month+'-01').slice(3)}</h2>${tb(totals().rows)}`);
- if(k==='csv'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+totals().rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'}));l.download=`ahtech-${month}.csv`;return l.click()}
- draw()};
-})();
-</script>
-</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),350);};
+window.printHTML=function(title,body){const w=window.open('','_blank');if(!w)return;const c=data.company||{};w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#202522;margin:0;font-size:11px;line-height:1.45}h1,h2,h3{margin:0}h2{font-size:19px;letter-spacing:.3px}table{width:100%;border-collapse:collapse}th{background:#0f6b38;color:#fff;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #dfe5e1;vertical-align:top}.ah-print-brand{display:flex;align-items:center;gap:13px;padding-bottom:11px;border-bottom:3px solid ${esc(c.primary||'#18c964')};margin-bottom:16px}.ah-print-brand img{width:58px;height:58px;object-fit:contain}.ah-print-brand h1{font-size:22px;color:#152019}.print-title{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:12px}.print-title .os-no{font-size:23px;font-weight:900;color:${esc(c.primary||'#18c964')}}.section{border:1px solid #d7ded9;border-radius:7px;overflow:hidden;margin:10px 0}.section-head{background:${esc(c.primary||'#18c964')};color:#fff;font-weight:900;padding:7px 10px;text-transform:uppercase}.section-body{padding:10px}.grid2{display:grid;grid-template-columns:1fr 1fr}.fieldbox{padding:8px;border-right:1px solid #d7ded9;border-bottom:1px solid #d7ded9}.fieldbox:nth-child(2n){border-right:0}.fieldbox b{display:block;font-size:9px;color:#5e6a64;text-transform:uppercase;margin-bottom:3px}.os-item{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;border-bottom:1px solid #e2e7e4;padding:9px 0}.os-item:last-child{border-bottom:0}.os-item img{width:56px;height:56px;object-fit:cover;border:1px solid #d4ddd8;border-radius:6px}.os-item .ph{width:56px;height:56px;background:#f0f4f2;border-radius:6px;display:grid;place-items:center;color:#75817b;font-size:20px}.os-item b{font-size:11px}.os-item small{display:block;color:#66726c}.os-total{display:flex;justify-content:flex-end;gap:10px;font-size:16px;font-weight:900;padding-top:10px}.signature{display:grid;grid-template-columns:1fr 1fr;gap:55px;margin-top:42px}.sigline{border-top:1px solid #555;text-align:center;padding-top:6px}.footer-note{margin-top:24px;text-align:center;color:#65716b;font-size:9px}.warranty-note{font-size:10px}.warranty-bullets{margin:8px 0;padding-left:19px}.warranty-bullets li{margin:5px 0}.attention{color:#e00000;font-weight:900}.watermark{position:fixed;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-20deg);font-size:65px;font-weight:900;color:rgba(24,201,100,.06);z-index:-1;white-space:nowrap}</style></head><body>${body}</body></html>`);w.document.close();w.focus();setTimeout(()=>w.print(),350);};
 
 window.printOS=function(num){
   ensureEnhancedData();const o=data.os.find(x=>x.num===num);if(!o)return;const c=data.company||{};const items=o.items||[];const itemTotal=getOSItemsTotal(items);const body=`${companyHeader()}<div class="print-title"><div><div style="font-size:10px;color:#65716b;font-weight:700">ORDEM DE SERVIÇO</div><h2>ATENDIMENTO TÉCNICO</h2></div><div class="os-no">#${o.num}</div></div><div class="section"><div class="section-head">Cliente</div><div class="grid2"><div class="fieldbox"><b>Nome</b>${esc(o.client||'—')}</div><div class="fieldbox"><b>Telefone</b>${esc(o.phone||'—')}</div></div></div><div class="section"><div class="section-head">Equipamento</div><div class="grid2"><div class="fieldbox"><b>Tipo</b>${esc(o.equipType||'—')}</div><div class="fieldbox"><b>Marca / Modelo</b>${esc(o.equip||o.model||'—')}</div><div class="fieldbox"><b>IMEI / Serial</b>${esc(o.serial||'—')}</div><div class="fieldbox"><b>Status</b>${esc(o.status||'—')}</div></div></div><div class="section"><div class="section-head">Defeito / Diagnóstico</div><div class="section-body">${esc(o.problem||'Não informado.')}</div></div><div class="section"><div class="section-head">Acessórios entregues</div><div class="section-body">${esc(o.acc||'Nenhum acessório informado.')}</div></div><div class="section"><div class="section-head">Produtos e serviços inclusos</div><div class="section-body">${items.length?items.map(i=>`<div class="os-item">${i.img?`<img src="${esc(i.img)}">`:'<div class="ph">▧</div>'}<div><b>${esc(i.name)}</b><small>${i.type==='service'?'Serviço':'Produto'} • ${esc(i.description||'Sem descrição')}</small></div><strong>${money(Number(i.value||i.sell||0)*Number(i.qty||1))}</strong></div>`).join(''):'<div>Nenhum produto ou serviço incluído.</div>'}<div class="os-total"><span>Total da OS:</span><span>${money(serviceOSValue(o)||itemTotal)}</span></div></div></div><div class="section"><div class="section-head">Informações do atendimento</div><div class="section-body"><b>Data de abertura:</b> ${new Date(o.date||Date.now()).toLocaleDateString('pt-BR')} &nbsp; • &nbsp; <b>Observação:</b> ${esc(c.obs||'Equipamento recebido para diagnóstico técnico.')}</div></div><div class="signature"><div class="sigline">Assinatura do cliente</div><div class="sigline">Responsável AH TECH</div></div><div class="footer-note">${esc(c.footer||'Obrigado pela preferência!')} • Documento gerado pelo sistema AH TECH</div>`;printHTML('Ordem de Serviço #'+num,body);
@@ -3357,5 +3242,120 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     setTimeout(bootV29,180);
   }
 
+})();
+</script>
+<!-- AH TECH 2027 -->
+<style>
+:root{--bg:#eef2f1!important;--panel:#fff!important;--panel2:#f6f8fb!important;--panelCustom:#fff!important;--line:#e2e7ef!important;--text:#101c46!important;--muted:#67718a!important;--brand:#2457ee!important;--brand2:#1b45c4!important;--green:#2457ee!important;--green2:#1b45c4!important;--button:#2457ee!important;--buttonText:#fff!important;--sidebarCustom:#101f52!important;--shadow:0 2px 10px rgba(16,31,82,.06)!important}
+body,.main,.topbar{background:var(--bg)!important;color:var(--text)}
+.sidebar{background:#101f52!important}
+.sidebar *{color:#dfe5ff}
+.nav button.active{background:#2457ee!important;border-radius:14px}
+.card,.panel{background:#fff!important;border-color:var(--line)!important;border-radius:16px}
+.btn{border-radius:999px}
+[data-view="financasPessoais"],#financasPessoais{display:none!important}
+#ahCalcBtn{position:fixed;right:24px;bottom:96px;z-index:50;background:#2457ee;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;cursor:pointer}
+#ahCalc{border:0;border-radius:16px;padding:22px;width:min(360px,92vw);color:#101c46;background:#fff}
+#ahCalc label{display:flex;justify-content:space-between;gap:10px;margin:8px 0}
+#ahCalc input{width:110px}
+</style>
+<button id="ahCalcBtn" onclick="ahCalc.showModal()">Calculadora de lucro</button>
+<dialog id="ahCalc">
+<h3>Calculadora de lucro</h3>
+<label>Serviço <select><option>Troca de tela</option><option>Troca de bateria</option><option>Troca de conector</option><option>Outro</option></select></label>
+<label>Peça (R$) <input data-k="peca" type="number" min="0"></label>
+<label>Embalagem (R$) <input data-k="emb" type="number" min="0"></label>
+<label>Gasolina (R$) <input data-k="gas" type="number" min="0"></label>
+<label>Outros (R$) <input data-k="out" type="number" min="0"></label>
+<label>Mão de obra / lucro (R$) <input data-k="lucro" type="number" min="0"></label>
+<label>Taxa do cartão (%) <input data-k="taxa" type="number" min="0" max="50"></label>
+<p id="ahRes"></p>
+<button class="btn" onclick="ahCalc.close()">Fechar</button>
+</dialog>
+<script>
+(()=>{
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ahCalc.addEventListener('input',()=>{
+ const v={};ahCalc.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=+i.value||0);
+ const custo=v.peca+v.emb+v.gas+v.out, preco=(custo+v.lucro)/(1-Math.min(v.taxa,50)/100);
+ ahRes.innerHTML=`Custo: ${brl(custo)}<br><b>Valor sugerido: ${brl(preco)}</b><br>Lucro líquido: ${brl(v.lucro)}`;
+});
+// modelos de serviço no catálogo (uma vez só; ajuste custo e preço lá)
+if(!data.ah27Seed){data.services=data.services||[];
+ ['Troca de display','Troca de conector de carga','Troca de bateria'].forEach((name,i)=>{
+  if(!data.services.some(s=>s.name===name))data.services.push({id:Date.now()+i,name,description:'',buy:0,sell:0,img:'',active:true});});
+ data.ah27Seed=1;}
+const TERMO=[
+['1. Condições Gerais','Este termo de garantia cobre exclusivamente o serviço realizado pela AH TECH, abrangendo defeitos de fabricação da peça ou problemas oriundos da instalação, desde que respeitadas as condições descritas abaixo.'],
+['2. Prazo da Garantia','A garantia tem validade de 90 dias a partir da data de entrega do aparelho ao cliente, conforme estipulado pelo Código de Defesa do Consumidor.'],
+['3. Cobertura da Garantia','A garantia cobre:<br>Falhas no funcionamento da peça trocada (ex.: pixels mortos, manchas ou falta de resposta ao toque).<br>Descolamento ou mau ajuste do display em decorrência da instalação.'],
+['4. Exclusões da Garantia','Esta garantia não se aplica nos seguintes casos:<br>Danos causados por quedas, impactos, pressão excessiva, exposição a líquidos ou calor extremo.<br>Sinais de abertura do aparelho por terceiros ou tentativa de reparo não autorizado. Uso inadequado ou negligente do aparelho pelo cliente.<br>Danos em outras partes do equipamento.'],
+['5. Procedimento para Acionamento da Garantia','Caso o cliente identifique algum problema no serviço realizado, deverá entrar em contato com a AH TECH dentro do período de garantia, apresentando:<br>Nota fiscal ou comprovante de pagamento do serviço.<br>O equipamento em questão, sem sinais de violação ou reparos por terceiros.'],
+['6. Direito de Avaliação Técnica','A AH TECH se reserva o direito de realizar uma avaliação técnica para verificar se o problema reportado está coberto pela garantia. Caso o problema não esteja coberto, será apresentado um orçamento para eventual reparo.']];
+const orig=window.printOS;
+window.printOS=num=>{
+ const o=data.os.find(x=>x.num===num);
+ if(!o||o.status!=='Faturada'||o.cancelled)return orig(num);
+ printHTML('Garantia OS #'+o.num,`<style>@page{size:A4;margin:14mm}body{font-size:12px!important;padding:0!important}h3{font-size:13px;margin:10px 0 3px}p{margin:0}</style>${companyHeader()}<hr><h2>ORDEM DE SERVIÇO #${o.num} — TERMO DE GARANTIA</h2><p><b>Cliente:</b> ${esc(o.client||'Consumidor final')} • <b>Telefone:</b> ${esc(o.phone||'-')}</p><p><b>Equipamento:</b> ${esc(o.equip||'-')} • <b>IMEI/Serial:</b> ${esc(o.serial||'-')}</p><p><b>Serviço/defeito:</b> ${esc(o.problem||'-')} • <b>Valor:</b> ${brl(+o.value||0)}</p>${TERMO.map(t=>`<h3>${t[0]}</h3><p>${t[1]}</p>`).join('')}<p style="margin-top:28px">Data de entrega: ____/____/______</p><p style="margin-top:36px">______________________ AH TECH &nbsp;&nbsp;&nbsp; ______________________ Cliente</p>`);
+};
+updateAll();
+})();
+</script>
+<!-- AH TECH 2027 central -->
+<style>
+#h{position:fixed;inset:0;z-index:60;background:#eef2f1;color:#101c46;overflow:auto;padding:20px;display:none}
+#h button,#h input,#h select{padding:7px 12px;border-radius:999px;border:1px solid #cdd5e3;margin:3px;background:#fff;color:#101c46}
+#h .on{background:#2457ee;color:#fff}
+#h table{width:100%;border-collapse:collapse;background:#fff}#h td{padding:8px;border-bottom:1px solid #e2e7ef}
+#h .cols{display:flex;gap:10px;overflow:auto}#h .col{min-width:230px;background:#fff;border-radius:14px;padding:10px}
+#hb{position:fixed;right:24px;bottom:150px;z-index:50;background:#101f52;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700}
+</style>
+<button id="hb">Central 2027</button><div id="h"></div>
+<script>
+(()=>{
+const h=document.getElementById('h'),$=i=>document.getElementById(i),R=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const day=d=>{if(!d)return'';if(/^\d{4}-\d\d-\d\d$/.test(d))return d;const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('sv')};
+const sd=s=>day(s.date||s.createdAt||(s.id>1e12?s.id:'')),br=d=>d?d.split('-').reverse().join('/'):'-';
+const ok=s=>s.status!=='Cancelada',billed=o=>(o.status==='Faturada'||o.faturado)&&o.status!=='Cancelada'&&!o.cancelled;
+let tab='Avulsos',per='Hoje',month=day(Date.now()).slice(0,7);
+const btn=(t,a,on)=>`<button class="${on?'on':''}" data-a="${a}">${t}</button>`;
+const tb=r=>`<table>${r.map(c=>'<tr>'+c.map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')||'<tr><td>Nada por aqui.</td></tr>'}</table>`;
+const inp=(i,p,t='text')=>`<input id="${i}" placeholder="${p}" type="${t}">`,sel=(i,a)=>`<select id="${i}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
+function receipt(id){const s=data.sales.find(x=>x.id==id),c=data.ah27||{};
+ printHTML('Recibo',`<style>@page{size:80mm auto;margin:3mm}body{width:72mm;padding:0!important;font:12px monospace!important}</style><center><b>${esc(c.head||'AH TECH - Assistência Técnica')}</b><br>RECIBO - NÃO É DOCUMENTO FISCAL</center><hr>Data: ${br(sd(s))}<br>Cliente: ${esc(s.client||'Consumidor final')}<br>Pagamento: ${esc(s.pay||(s.payments||[]).map(p=>p.method).join(', ')||'-')}<hr>${(s.items||[]).map(i=>`${i.qty||1}x ${esc(i.name)} — ${R(i.sell*(i.qty||1))}`).join('<br>')}<hr><b>TOTAL: ${R(s.total)}</b>${s.status==='Cancelada'?'<br>VENDA CANCELADA':''}<p><center>${esc(c.foot||'Obrigado pela preferência!')}</center></p>`)}
+function totals(){const S=data.sales.filter(s=>ok(s)&&sd(s).startsWith(month)),O=data.os.filter(o=>billed(o)&&day(o.billedAt||o.date).startsWith(month)),B=(data.bills||[]).filter(b=>(b.date||'').startsWith(month)),P=(data.own||[]).filter(p=>p.date.startsWith(month)),sum=(a,f)=>a.reduce((t,x)=>t+(+f(x)||0),0);
+ const v=sum(S,s=>s.total),os=sum(O,o=>o.value),cost=sum(S,s=>sum(s.items||[],i=>i.buy*(i.qty||1))),fix=sum(B.filter(b=>b.type==='Fixo'),b=>b.value),va=sum(B,b=>b.value)-fix,own=sum(P,p=>p.value);
+ return{B,P,rows:[['Vendas e avulsos',R(v)],['Ordens de serviço faturadas',R(os)],['Faturamento bruto',R(v+os)],['Custo dos itens vendidos',R(cost)],['Despesas fixas',R(fix)],['Despesas variáveis',R(va)],['Resultado da empresa',R(v+os-cost-fix-va)],['Gastos pessoais (retiradas)',R(own)],['Contas do mês a pagar',R(sum(B.filter(b=>b.status!=='Pago'),b=>b.value))]]}}
+const views={
+Avulsos:()=>{const c=data.ah27||{};return`<h3>Venda ou serviço avulso</h3>${sel('ht',['Serviço','Produto'])}${inp('hn','Item vendido')}${inp('hc','Cliente (opcional)')}${inp('hbuy','Custo','number')}${inp('hsell','Valor','number')}${sel('hp',['Pix','Dinheiro','Cartão de débito','Cartão de crédito','Boleto'])}${btn('Registrar e emitir recibo','add')}<h3>Personalizar recibo</h3>${`<input id="hh" placeholder="Cabeçalho (nome, CNPJ, telefone)" value="${esc(c.head||'')}" size="45"><input id="hf" placeholder="Rodapé" value="${esc(c.foot||'')}" size="35">`}${btn('Salvar','cfg')}`},
+Vendas:()=>{const now=Date.now(),from=n=>day(now-(n-1)*864e5),t=day(now);
+ const f={'Hoje':s=>sd(s)===t,'7 dias':s=>sd(s)>=from(7),'15 dias':s=>sd(s)>=from(15),'Mês':s=>sd(s).startsWith(t.slice(0,7)),'Todas':()=>1,'Avulsas':s=>s.avulsa,'Canceladas':s=>!ok(s)};
+ const a=data.sales.filter(s=>f[per](s)&&(per==='Canceladas'||ok(s))).reverse();
+ return Object.keys(f).map(k=>btn(k,'per:'+k,k===per)).join('')+`<p><b>${a.length} vendas — ${R(per==='Canceladas'?0:a.reduce((x,s)=>x+s.total,0))}</b></p>`+tb(a.map(s=>[br(sd(s)),esc(s.client||'Consumidor final'),esc((s.items||[]).map(i=>i.name).join(', ')),R(s.total),btn('Recibo 80mm','rec:'+s.id)+(ok(s)?btn('Editar','ed:'+s.id)+btn('Cancelar','cs:'+s.id):'Cancelada')]))},
+Ordens:()=>{const row=o=>['#'+o.num,esc(o.client||''),esc(o.equip||''),R(o.value),billed(o)?btn('Garantia A4','po:'+o.num)+btn('Editar','eo:'+o.num)+btn('Cancelar','cb:'+o.num):o.status==='Cancelada'?'Cancelada':btn('Editar','eo:'+o.num)+btn('Faturar','bill:'+o.num)+btn('Cancelar','co:'+o.num)];
+ return btn('Nova OS','new')+'<h3>Ativas</h3>'+tb(data.os.filter(o=>!billed(o)&&o.status!=='Cancelada').map(row))+'<h3>Faturadas</h3>'+tb(data.os.filter(billed).map(row))+'<h3>Canceladas</h3>'+tb(data.os.filter(o=>o.status==='Cancelada').map(row))},
+Bancada:()=>'<div class="cols">'+['Aguardando diagnóstico','Em análise','Aguardando aprovação','Aguardando peça','Finalizada'].map(c=>{const a=data.os.filter(o=>o.status===c&&!billed(o));return`<div class="col"><b>${c} (${a.length})</b>${a.map(o=>`<p>#${o.num} ${esc(o.client||'')}<br>${esc(o.equip||'')}<br>${btn('Avançar','adv:'+o.num)}${btn('Abrir','eo:'+o.num)}</p>`).join('')}</div>`}).join('')+'</div>',
+Financeiro:()=>{const t=totals();return`<input type="month" id="hm" value="${month}">${btn('Relatório PDF','pdf')}${btn('Baixar CSV','csv')}${tb(t.rows)}<h3>Nova conta da empresa</h3>${inp('bd','Aluguel, água, luz, imposto...')}${sel('bt',['Fixo','Variável'])}${inp('bv','Valor','number')}${inp('bdt','Vencimento','date')}${btn('Adicionar','bill+')}${btn('Copiar fixas do mês anterior','copy')}${tb(t.B.map(b=>[br(b.date),esc(b.desc),b.type,R(b.value),btn(b.status==='Pago'?'Pago':'Marcar pago','pg:'+b.id)+btn('Excluir','xb:'+b.id)]))}<h3>Gasto pessoal</h3>${inp('pd','Ex.: fatura do cartão')}${inp('pv','Valor','number')}${inp('pdt','Data','date')}${btn('Adicionar','own+')}${tb(t.P.map(p=>[br(p.date),esc(p.desc),R(p.value),btn('Excluir','xp:'+p.id)]))}`}};
+function draw(){h.innerHTML=Object.keys(views).map(k=>btn(k,'tab:'+k,k===tab)).join('')+btn('Fechar ✕','close')+views[tab]();const m=$('hm');if(m)m.onchange=()=>{month=m.value;draw()}}
+const close=()=>h.style.display='none';
+$('hb').onclick=()=>{h.style.display='block';draw()};
+h.onclick=e=>{const a=e.target.dataset.a;if(!a)return;const[k,x]=a.split(':'),n=data.os.find(o=>String(o.num)===x)?.num,id=+x,V=i=>$(i).value.trim();
+ if(k==='close')return close();if(k==='tab')tab=x;if(k==='per')per=x;
+ if(k==='add'){if(!V('hn')||!(+V('hsell')>0))return toast('Informe item e valor.');const s={id:Date.now(),num:'AV'+Date.now().toString().slice(-6),date:day(Date.now()),createdAt:new Date().toISOString(),client:V('hc')||'Consumidor final',pay:V('hp'),avulsa:true,service:V('ht')==='Serviço',status:'Concluída',total:+V('hsell'),items:[{id:null,name:V('hn'),buy:+V('hbuy')||0,sell:+V('hsell'),qty:1}]};data.sales.push(s);save();receipt(s.id)}
+ if(k==='cfg'){data.ah27={head:V('hh'),foot:V('hf')};save();toast('Recibo salvo.')}
+ if(k==='rec')return receipt(id);
+ if(k==='ed'){close();return editSale(id)}if(k==='cs')cancelSale(id);
+ if(k==='new'){close();return openOSModal()}if(k==='eo'){close();return openOSModal(n)}
+ if(k==='bill'){close();return billOS(n)}if(k==='cb')cancelBilledOS(n);if(k==='co')cancelOS(n);if(k==='adv')advanceOS(n);if(k==='po')return printOS(n);
+ data.bills=data.bills||[];data.own=data.own||[];
+ if(k==='bill+'){if(!V('bd')||!(+V('bv')>0)||!V('bdt'))return toast('Preencha a conta.');data.bills.push({id:Date.now(),desc:V('bd'),type:V('bt'),cat:'',date:V('bdt'),value:+V('bv'),status:'Em aberto'});month=V('bdt').slice(0,7);save()}
+ if(k==='copy'){const d=new Date(month+'-15');d.setMonth(d.getMonth()-1);const prev=d.toISOString().slice(0,7);data.bills.filter(b=>b.type==='Fixo'&&b.date?.startsWith(prev)).forEach((b,i)=>{if(!data.bills.some(c=>c.desc===b.desc&&c.date?.startsWith(month))){const last=new Date(+month.slice(0,4),+month.slice(5),0).getDate();data.bills.push({...b,id:Date.now()+i,status:'Em aberto',date:month+'-'+String(Math.min(+b.date.slice(8),last)).padStart(2,'0')})}});save()}
+ if(k==='pg')toggleBill(id);
+ if(k==='xb'&&confirm('Excluir esta conta?')){data.bills=data.bills.filter(b=>b.id!==id);save()}
+ if(k==='own+'){if(!V('pd')||!(+V('pv')>0)||!V('pdt'))return toast('Preencha o gasto.');data.own.push({id:Date.now(),desc:V('pd'),value:+V('pv'),date:V('pdt')});month=V('pdt').slice(0,7);save()}
+ if(k==='xp'&&confirm('Excluir este gasto?')){data.own=data.own.filter(p=>p.id!==id);save()}
+ if(k==='pdf')return printHTML('Relatório '+month,`${companyHeader()}<h2>Relatório mensal ${br(month+'-01').slice(3)}</h2>${tb(totals().rows)}`);
+ if(k==='csv'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+totals().rows.map(r=>r.join(';')).join('\n')],{type:'text/csv'}));l.download=`ahtech-${month}.csv`;return l.click()}
+ draw()};
 })();
 </script>
